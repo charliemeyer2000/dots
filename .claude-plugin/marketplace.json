@@ -6,7 +6,7 @@
     {
       "name": "life",
       "source": "./config/agents/plugins/life",
-      "description": "Charlie's life vault: the `life` skill + the Executor MCP gateway (brain/agents/ledger/1Password)."
+      "description": "Charlie's life vault: the `life` skill + the Executor MCP gateway (brain/agents/money/mail/1Password)."
     }
   ]
 }
