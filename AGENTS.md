@@ -57,7 +57,7 @@ dots/
 │   ├── apps.nix          # Shared base list of Homebrew casks + dots.homebrew.{excludeCasks,extraCasks} options
 │   ├── secrets.nix       # 1Password op inject + Tailscale OAuth auth (nix-darwin)
 │   └── hm-secrets.nix    # 1Password op inject via home.activation (standalone HM)
-├── overlays/             # Local package overrides (bun.nix: pin bun ahead of nixpkgs)
+├── overlays/             # Local package overrides (bun.nix: pin bun ahead of nixpkgs; sf-cli.nix: SF Compute Rust CLI)
 ├── parts/                # Flake-parts modules
 │   ├── hosts.nix         # mkDarwin helper + darwinHosts list + workstation & devin-cloud HM configs
 │   ├── formatter.nix     # alejandra (nix formatter)
@@ -80,7 +80,6 @@ dots/
 | nix-homebrew | zhaofengli-wip/nix-homebrew | Declarative Homebrew on macOS |
 | claude-code-overlay | sadjow/claude-code-nix | Nix overlay for Claude Code CLI (official Anthropic binaries) |
 | devin-cli-overlay | charliemeyer2000/devin-cli-overlay | Nix overlay for Devin CLI |
-| sf-cli-overlay | charliemeyer2000/sf-cli-overlay | Nix overlay for SF Compute CLI |
 | capy-desktop-overlay | charliemeyer2000/capy-desktop-overlay | Nix overlay for the Capy desktop app (darwin-personal; nix-darwin copies it to `/Applications/Nix Apps`, and darwin.nix pre-grants it Accessibility + Screen Recording for computer use) |
 | llm-agents | numtide/llm-agents.nix | agent-browser CLI (Linux only; darwin uses the Homebrew formula) |
 | uvacompute | uvacompute.com/nix/flake.tar.gz | UVACompute CLI |
@@ -221,7 +220,7 @@ Shared across all machines (via `modules/packages.nix`):
 - **CLI tools**: git, git-lfs, git-absorb, ripgrep, fd, fzf, jq, curl, wget, htop, bat, tmux, tree, zoxide, gh, gum, nmap, subfinder, socat, watchexec
 - **Dev tools**: cmake, graphviz, pandoc, typst, pre-commit, ruff, cppcheck, just, direnv
 - **Languages**: go, rustup, lua, zig, nodejs_22, pnpm, bun, uv
-- **AI/HPC**: claude-code (via claude-code-overlay), devin-cli (via devin-cli-overlay), sf-cli (via sf-cli-overlay), uvacompute, rv (UVA Rivanna job submission CLI), agent-browser (browser automation — Homebrew formula on darwin, llm-agents overlay on Linux)
+- **AI/HPC**: claude-code (via claude-code-overlay), devin-cli (via devin-cli-overlay), sf-cli (via `overlays/sf-cli.nix`), uvacompute, rv (UVA Rivanna job submission CLI), agent-browser (browser automation — Homebrew formula on darwin, llm-agents overlay on Linux)
 - **Infra**: awscli2, kubectl, kubernetes-helm, kind, docker-client, docker-buildx, docker-compose, cloudflared, tailscale, redis, postgresql, ollama, colima (macOS only)
 - **Secrets**: _1password-cli
 

@@ -36,12 +36,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # SF Compute CLI — pre-built binaries
-    sf-cli-overlay = {
-      url = "github:charliemeyer2000/sf-cli-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Capy desktop app — pre-built, signed macOS app bundle
     capy-desktop-overlay = {
       url = "github:charliemeyer2000/capy-desktop-overlay";
