@@ -97,6 +97,21 @@ in {
         op read "op://Developer/GitHub/credential"
       }
 
+      # Load secrets from 1Password into the current shell in memory (no plaintext
+      # ~/.env.local on disk). For hosts with dots.onePassword.injectEnv = false.
+      op-env() {
+        local tmpl="$DOTS_DIR/secrets/secrets.zsh.tmpl"
+        local injected
+        if [ -n "''${OP_SERVICE_ACCOUNT_TOKEN:-}" ]; then
+          injected=$(op inject -i "$tmpl") || return 1
+        elif [ -f "$HOME/.config/op/service-account-token" ]; then
+          injected=$(OP_SERVICE_ACCOUNT_TOKEN="$(cat "$HOME/.config/op/service-account-token")" op inject -i "$tmpl") || return 1
+        else
+          injected=$(op --account my.1password.com inject -i "$tmpl") || return 1
+        fi
+        eval "$injected"
+      }
+
       # List running devin agent processes with the binary each is running.
       # The shared sessions.db corrupts when two different devin builds write it
       # at once (e.g. a stale `dv` session left open across a nix overlay bump),

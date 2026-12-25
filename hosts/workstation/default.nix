@@ -23,6 +23,10 @@ in {
       ]);
   };
 
+  # Don't write plaintext secrets to ~/.env.local — load on demand from
+  # 1Password via `op read` or `op-env` (Tailscale auth in hm-secrets.nix still runs).
+  dots.onePassword.injectEnv = false;
+
   dots.agents.instructions.host =
     builtins.readFile ../../config/agents/hosts/workstation.md;
 
