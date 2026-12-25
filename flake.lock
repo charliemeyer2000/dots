@@ -314,7 +314,6 @@
         "nixpkgs": "nixpkgs",
         "pre-commit-hooks": "pre-commit-hooks",
         "rv": "rv",
-        "sf-cli-overlay": "sf-cli-overlay",
         "uvacompute": "uvacompute",
         "vimessage": "vimessage"
       }
@@ -336,26 +335,6 @@
       "original": {
         "owner": "charliemeyer2000",
         "repo": "rivanna.dev",
-        "type": "github"
-      }
-    },
-    "sf-cli-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1784688182,
-        "narHash": "sha256-esUnqVSKKloxPtuHOqsoFL8Zto5gzbYkKL5j6x6m1Tg=",
-        "owner": "charliemeyer2000",
-        "repo": "sf-cli-overlay",
-        "rev": "a7ab93de8df35bfd406f54c3f4af9556fe5d8025",
-        "type": "github"
-      },
-      "original": {
-        "owner": "charliemeyer2000",
-        "repo": "sf-cli-overlay",
         "type": "github"
       }
     },
